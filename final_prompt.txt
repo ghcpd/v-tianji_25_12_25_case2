@@ -1,0 +1,10 @@
+Prompt
+You are maintaining an open-source frontend Todo application that has recently gained more contributors.
+
+Please review the current state of the repository, including its issues, labels, templates, and contribution-related documentation, and share what stands out to you in terms of how contributors coordinate and make decisions over time.
+
+Title:
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description:
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository. The focus is on whether the model can identify inconsistencies, gaps, or unspoken conventions that affect how contributors align, prioritize work, and sustain collaboration over time.

@@ -1,0 +1,53 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something isn't working"
+  },
+  {
+    "name": "Bug",
+    "color": "d73a4a",
+    "description": "Bug report"
+  },
+  {
+    "name": "type:bug",
+    "color": "d73a4a",
+    "description": "Bug type issue"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "New feature or request"
+  },
+  {
+    "name": "feature",
+    "color": "a2eeef",
+    "description": "New feature"
+  },
+  {
+    "name": "feat",
+    "color": "a2eeef",
+    "description": "Feature request"
+  },
+  {
+    "name": "priority:high",
+    "color": "e99695",
+    "description": "High priority issue"
+  },
+  {
+    "name": "urgent",
+    "color": "b60205",
+    "description": "Urgent issue"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Documentation improvements"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Further information is requested"
+  }
+]
+

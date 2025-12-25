@@ -1,0 +1,17 @@
+.task-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.task-list.empty {
+  padding: 40px;
+  text-align: center;
+  color: #7f8c8d;
+}
+
+.task-list.empty p {
+  font-size: 1.1rem;
+}
+
