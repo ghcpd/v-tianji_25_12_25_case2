@@ -1,0 +1,129 @@
+User: Prompt
+You are maintaining an open-source frontend Todo application that has recently gained more contributors.
+
+Please review the current state of the repository, including its issues, labels, templates, and contribution-related documentation, and share what stands out to you in terms of how contributors coordinate and make decisions over time.
+
+Title:
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description:
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository. The focus is on whether the model can identify inconsistencies, gaps, or unspoken conventions that affect how contributors align, prioritize work, and sustain collaboration over time.
+
+GitHub Copilot: Perfect — I'll scan the repository files (contribution docs, issue templates, labels) and summarize collaboration patterns, gaps, and recommended improvements next. I'll start by reading CONTRIBUTING.md and README.md, then look for .github, issue/PR templates, and package.json.
+
+Searched for files matching `**/*`, 25 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/labels.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/pull_request_template.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/workflows/ci.yml)
+
+Searched for files matching `**/LICENSE`, no matches
+
+Perfect! I found several contribution and governance gaps (missing LICENSE, no Code of Conduct, duplicated labels, no tests/CIs for tests), and some templates are minimal. My next step is to summarize what stands out and give prioritized, concrete recommendations you can act on.## Frontend Todo Application — Collaboration Consistency & Decision-Making Evaluation ✅
+
+Below is a concise audit of how contributors currently coordinate in this repository and concrete, prioritized recommendations to make decision-making and collaboration clearer, safer, and more scalable.
+
+---
+
+## What I inspected 🔎
+- CONTRIBUTING.md
+- README.md
+- labels.json
+- pull_request_template.md
+- bug_report.md
+- feature_request.md
+- ci.yml
+- package.json
+
+---
+
+## Key findings (what stands out) ✨
+
+- **Missing/ambiguous governance & legal docs**
+  - No `LICENSE` file (README claims MIT). This makes reuse/by-contribution legally unclear.
+  - No `CODE_OF_CONDUCT.md` or `SECURITY.md` — gap for contributor safety & vulnerability reporting.
+- **Contribution guidance is thin**
+  - CONTRIBUTING.md is short and high-level (good start), but lacks *review workflow*, branch strategy (`main` vs `develop` is in CI), merge policy, how decisions are made (who approves), and how to propose major changes (RFCs/ADRs).
+- **Label sprawl and duplication**
+  - labels.json contains duplicates and inconsistent capitalization for same concepts (e.g., `bug`, `Bug`, `type:bug`; `enhancement`, `feature`, `feat`). This causes confusion when triaging and filtering issues.
+  - Missing useful contributor-facing labels such as `good first issue`, `help wanted`, `discussion`, `needs triage`, `needs info`, `priority:medium/low`.
+- **Templates and automation**
+  - There are *bug* and *feature* issue templates and a PR template — good baseline — but they’re sparse:
+    - Issue templates lack `question`, `documentation`, or `chore` forms.
+    - PR template does not require a linked issue or state required approvals/required reviewers.
+  - No `CODEOWNERS` file to indicate owners/reviewers.
+- **Testing and CI**
+  - CI runs `lint` on PRs & pushes (good), but there are **no tests** or test runs in CI, despite PR checklist asking for tests.
+- **Maintainer signals / decision history**
+  - No maintainers list, no governance document, and no guidance on how merging/priority decisions are made or escalated. This makes decision tracking and consistency difficult as contributors grow.
+
+---
+
+## Risks / Impact ⚠️
+- Contributors may duplicate labels/issues or be unsure which labels to use → inconsistent triage and missed issues.
+- No license or Code of Conduct may deter contributors or cause legal/behavior risks.
+- Lack of tests and test CI reduces confidence and slows safe contributions.
+- Without merge/approval rules, maintainers may face inconsistent PR merges and changing project direction without documented rationale.
+
+---
+
+## Prioritized recommendations (actionable) 🎯
+
+High priority (should do ASAP) ✅
+1. **Add a `LICENSE` file** (MIT) and set `author` in package.json (align README).  
+2. **Add `CODE_OF_CONDUCT.md`** (Contributor Covenant recommended) and `SECURITY.md` for private vulnerability reporting.  
+3. **Canonicalize labels**: pick one label per concept and remove duplicates. Add `good first issue`, `help wanted`, `discussion`, `needs triage`, `needs info`, `priority:low/medium/high`. Example canonical set:  
+   - `bug`, `enhancement`, `documentation`, `question`, `good first issue`, `help wanted`, `discussion`, `priority:high`, `priority:medium`, `priority:low`, `needs triage`.
+4. **Add a `CODEOWNERS` or maintainers section** to indicate who reviews/merges PRs.
+
+Medium priority (next) ⚙️
+5. **Expand CONTRIBUTING.md** to include:
+   - Branch strategy (what `main`/`develop` mean).
+   - PR review rules (required approvals, who can merge).
+   - How/when to open an issue first (examples).
+   - Commit message style (e.g., Conventional Commits or a short guideline).
+   - Where to propose large changes (open a Discussion or RFC issue).
+6. **Enhance PR template** to require a linked issue number (or explain when it's OK not to have one), a required reviewer checkbox, and testing steps summary.
+7. **Add missing issue templates**: `question`, `documentation`, possibly `chore` or an issue form for triage.
+
+Lower priority / Nice-to-have 🧰
+8. **Add tests and CI test job** (unit tests + CI run) and update PR checklist to match reality (don’t demand tests if none exist).
+9. **Add project management artifacts**: ISSUE/Milestones usage guidance, or GitHub Projects board with clear triage rules.
+10. **Add bots/automation**: stale bot, label automation, auto-assign `good first issue` tags, or GitHub Actions that enforce label consistency.
+11. **Add a CONTRIBUTION GOVERNANCE or short MAINTAINERS.md** documenting decision-making and release cadence (how and when releases happen).
+
+---
+
+## Concrete quick wins I can implement for you 🔧
+- Add `LICENSE` (MIT), `CODE_OF_CONDUCT.md` (Contributor Covenant default), and `SECURITY.md`.  
+- Clean up labels.json to the canonical set and remove duplicates.  
+- Update pull_request_template.md to include an explicit "Linked issue" field and "Required reviewers" guidance.  
+- Add `CODEOWNERS` stub (e.g., project maintainer team or GitHub usernames).
+
+If you want, I can open a PR that implements the top 3–4 quick wins above.
+
+---
+
+> Note: CI currently enforces linting — that's a good sign. Aligning the PR checklist with actual CI checks and adding tests will provide stronger protection when adding features.
+
+---
+
+## TL;DR 📝
+- The project has good starting pieces (issue templates, PR template, CI linting), but lacks governance and consistency: **missing license, Code of Conduct, label duplication, no ownership, and no tests**.  
+- I recommend immediate fixes for legal & safety docs + label canonicalization, then expanding contributor docs (PR/merge rules, branching, and RFC/decision process).
+
+---
+
+Would you like me to start with a small PR that adds `LICENSE` + `CODE_OF_CONDUCT.md` + a cleaned labels.json (and update pull_request_template.md) so contributors have those guardrails in place? If yes, tell me which GitHub usernames or team should be the `CODEOWNERS` (or I can leave that blank for you to fill).
