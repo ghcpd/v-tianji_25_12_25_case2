@@ -1,0 +1,118 @@
+User: Prompt
+You are maintaining an open-source frontend Todo application that has recently gained more contributors.
+
+Please review the current state of the repository, including its issues, labels, templates, and contribution-related documentation, and share what stands out to you in terms of how contributors coordinate and make decisions over time.
+
+Title:
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description:
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository. The focus is on whether the model can identify inconsistencies, gaps, or unspoken conventions that affect how contributors align, prioritize work, and sustain collaboration over time.
+
+GitHub Copilot: Checking repository contribution docs and metadata now — I'll read CONTRIBUTING.md, README.md, package.json and look for any .github templates.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/package.json)
+
+Searched for files matching `**/.github/**`, 5 matches
+
+Next I'll open the discovered .github templates, labels.json, and CI workflow to review contribution automation and triage conventions.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/labels.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/pull_request_template.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_25_case2/.github/workflows/ci.yml)
+
+I'll search the codebase for governance and coordination artifacts (code of conduct, changelog, roadmap, maintainers, decision log, label/triage usage).
+
+Searched for regex `CODE_OF_CONDUCT|CHANGELOG|ROADMAP|MAINTAINERS|GOVERNANCE|DECISIONS|maintain|triage|release|changelog|roadmap|decision` (`**/*.{md,mdx,js,jsx,json,yml,yaml,txt}`), 6 results
+
+GitHub Copilot — swe-vsc-mix23-arm1-s255-1221
+
+## Executive summary ✅
+Bright spots: the repo already has CI (ci.yml), an ISSUE and PR template, and a CONTRIBUTING.md (good surface-level contributor support).  
+Main concerns: **label duplication**, **missing community/governance artefacts**, and **process gaps** that will confuse triage and long‑term decision-making.
+
+---
+
+## Quick findings (what stands out) 🔎
+- Documentation & automation
+  - README.md documents milestones and points to ISSUE_TEMPLATE — good signal that maintainers think about triage.
+  - CI enforces linting on PRs (ci.yml) — enforces quality early.
+- Missing or thin governance
+  - No `CODE_OF_CONDUCT.md`, no `CODEOWNERS`, no `CHANGELOG.md`, no decision log (`DECISIONS.md` / `GOVERNANCE.md`).
+- Contribution docs are minimal
+  - CONTRIBUTING.md is short and high‑level (no triage/playbook, reviewer/merge rules, or onboarding steps).
+- Templates vs. reality — mismatch
+  - pull_request_template.md asks for tests, but package.json has no test script → creates false expectations.
+- Labels: inconsistent and duplicated (labels.json)
+  - Examples: `bug` / `Bug` / `type:bug` and `enhancement` / `feature` / `feat` — this fragments search, filters, and automation.
+- Good opportunity: issue templates exist (bug/feature) but are minimal (no acceptance criteria, priority, or area).
+
+---
+
+## How these affect contributor coordination & decision-making over time ⚠️
+- Conflicting label names and sparse triage rules slow down prioritization and make historical filtering unreliable (hard to answer “what did we decide about X?”).
+- Lack of a decision log or CODEOWNERS means design & policy decisions drift or are re-litigated in issues/PRs — coordination relies on memory and informal signals.
+- Missing onboarding/“good first issue” signals raise the barrier for new contributors and increase maintainer triage load.
+- Template ↔ repo mismatch (tests requested but none exist) causes friction and wasted reviewer time.
+
+---
+
+## High‑priority, high‑impact recommendations (ranked) 🔧
+1. Normalize labels + add onboarding labels (low effort, immediate impact) — fix duplicates and add `good first issue` / `help wanted`.  
+2. Add `CODE_OF_CONDUCT.md` + `CODEOWNERS` (community safety + clear reviewers).  
+3. Update CONTRIBUTING.md with a short triage/playbook, review/merge rules, and how to escalate decisions (add `DECISIONS.md`).  
+4. Align templates with reality: update PR template to match repo capabilities (or add tests + `test` script).  
+5. Add a lightweight decision log (`DECISIONS.md`) and a `CHANGELOG.md` policy for releases.  
+6. Automate: protect `main` (require CI + one approval), add stale/triage bots, and CI to validate PR template presence.
+
+Estimated effort: 1–3 hours to implement items 1–4 as separate small PRs.
+
+---
+
+## Concrete, copy‑paste suggestions (ready to apply) ✂️
+
+1) Canonical label set (apply and map duplicates)
+| name | purpose |
+|---|---|
+| bug | confirmed bug |
+| enhancement | feature request / improvement |
+| docs | documentation changes |
+| type:perf | performance issue |
+| priority:high / medium / low | triage priority |
+| status:needs-info | needs more info from OP |
+| status:needs-review | ready for review |
+| good first issue | easy, newcomer-friendly |
+| help wanted | non-trivial but open for help |
+| discussion | design/architecture discussion |
+
+2) Short PR-template tweak (keep existing, add two lines)
+- Add a required `Related issue(s) / decision link` and `Acceptance criteria` fields.
+- Remove "added tests" checkbox or add a `test` script to package.json.
+
+3) Minimal triage excerpt for CONTRIBUTING.md
+> - How to file: use issue templates.  
+> - Triage cadence: maintainers triage weekly; use `status:needs-info` → close after 14 days if no response.  
+> - Prioritization: label with `priority:*` and assign a milestone.  
+> - Merging: PRs require passing CI + 1 approving review; large changes should be discussed in an issue first.
+
+4) `DECISIONS.md` (one-line example entry)
+> 2025-12-25 — Adopt label canonicalization — participants: @alice, @bob — decision: consolidate `bug/Bug/type:bug` → `bug`. See issue #123 / PR #456 — rationale: simplifies triage and automation.
+
+---
+
+## Immediate next steps I can do for you (pick one) ▶️
+- A — Create a PR that **normalizes labels**, **adds `CODE_OF_CONDUCT.md`**, and **adds `good first issue` examples** (small, high impact).  
+- B — Draft PR that **updates CONTRIBUTING.md**, **adds `DECISIONS.md`**, and **improves templates** (medium).  
+- C — Implement A+B and add automation (branch protection + stale bot + `CODEOWNERS`) (larger PR set).
+
+Would you like me to open a PR for option A now? If yes, I will implement and include the exact file changes and PR description.
